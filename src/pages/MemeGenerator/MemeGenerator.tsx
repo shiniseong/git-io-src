@@ -374,16 +374,6 @@ function MemeGenerator() {
               </div>
             </section>
 
-            <section className="ads-section bottom">
-              <AdBanner 
-                type="adfit" 
-                position="bottom" 
-                adUnit="DAN-EIQyXV1rSq1xOdwC" 
-                width="320" 
-                height="100" 
-              />
-            </section>
-
             <section className="seo-section">
               <p>{SEO_CONTENT}</p>
             </section>
@@ -394,16 +384,6 @@ function MemeGenerator() {
 
   return (
     <div className="container">
-      <section className="ads-section top">
-        <AdBanner
-          type="adfit"
-          position="top"
-          adUnit="DAN-EIQyXV1rSq1xOdwC"
-          width="320"
-          height="100"
-        />
-      </section>
-
       <header onClick={() => window.location.hash = '/'} style={{ cursor: 'pointer' }}>
         <h1>오늘 밈 많이 된다~</h1>
         <p>김동현 선수의 밈 이미지를 만들어보세요!</p>
