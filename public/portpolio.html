@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신희성 - Backend Developer</title>
+    <meta name="google-adsense-account" content="ca-pub-1660431670215659">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1660431670215659"
+         crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f7fafc;
+            --bg-glass: rgba(255, 255, 255, 0.25);
+            --border: rgba(255, 255, 255, 0.18);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --shadow-lg: 0 20px 40px 0 rgba(31, 38, 135, 0.2);
+            --nav-height: 80px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .nav-logo {
+            color: var(--text-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .navbar.scrolled .nav-link {
+            color: var(--text-secondary);
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .navbar.scrolled .nav-link::before {
+            background: var(--bg-secondary);
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .navbar.scrolled .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .mobile-menu-toggle {
+            color: var(--text-primary);
+        }
+
+        .mobile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-menu {
+            list-style: none;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-height);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                    radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                    radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: slideInDown 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 400;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: slideInUp 1s ease-out 0.6s both;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 5rem; /* 8rem에서 5rem으로 조정 */
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+            z-index: 20; /* main-content보다 높은 z-index */
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            position: relative;
+            z-index: 10;
+            border-radius: 3rem 3rem 0 0;
+            margin-top: -3rem;
+            padding-top: 5rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            margin-top: 4rem;
+        }
+
+        .impact-section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .impact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .impact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .impact-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .impact-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .impact-description strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .impact-tech {
+            background: var(--bg-secondary);
+            color: var(--text-muted);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            margin: 0 2rem;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 1rem;
+            height: 1rem;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .timeline-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-tag.expert {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+        }
+
+        .skill-tag.advanced {
+            background: linear-gradient(135deg, #feca57, #ff9ff3);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-header {
+            padding: 2rem 2rem 1rem 2rem;
+        }
+
+        .project-badge {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .project-footer {
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        .project-impact {
+            background: linear-gradient(135deg, #10ac84, #1dd1a1);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        /* Contact 섹션 하단 여백 추가 */
+        #contact {
+            padding-bottom: 10rem !important;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .timeline-line {
+                left: 2rem;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+                padding-left: 4rem;
+            }
+
+            .timeline-content {
+                margin: 0;
+            }
+
+            .timeline-dot {
+                left: 2rem;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#hero" class="nav-logo">신희성</a>
+
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#about" class="nav-link" data-section="about">About Me</a>
+            </li>
+            <li class="nav-item">
+                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+            </li>
+            <li class="nav-item">
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+            </li>
+            <li class="nav-item">
+                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+            </li>
+            <li class="nav-item">
+                <a href="#libraries" class="nav-link" data-section="libraries">Libraries</a>
+            </li>
+            <li class="nav-item">
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </li>
+        </ul>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            ☰
+        </button>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="mobile-nav-menu">
+                <li><a href="#about" class="mobile-nav-link" data-section="about">About Me</a></li>
+                <li><a href="#experience" class="mobile-nav-link" data-section="experience">Experience</a></li>
+                <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#libraries" class="mobile-nav-link" data-section="libraries">Libraries</a></li>
+                <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Backend Developer</div>
+            <h1 class="hero-title">신희성</h1>
+            <p class="hero-subtitle">시스템 품질 향상과 기록의 즐거움을 추구하는 개발자</p>
+            <p class="hero-description">
+                4개의 사내 라이브러리를 개발하여 보일러 플레이트를 94% 감소시키는 등 생상성을 향상시킨 경험을 가진 <strong>문제 해결 지향</strong> 백엔드 개발자입니다.
+            </p>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div style="font-size: 1.5rem;">↓</div>
+        <div style="font-size: 0.9rem;">스크롤해서 더 보기</div>
+    </div>
+</section>
+
+<div class="main-content">
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">👋 About Me</div>
+                <h2 class="section-title">빠르게 배우고 빠르게 성과내는</h2>
+                <p class="section-subtitle">
+                    KSP, DSL, 헥사고날 아키텍처까지 실질적 문제 해결을 위한 도전과 배움을 즐기는 개발자입니다.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content">
+                    <p>
+                        운영중인 시스템의 문제점을 개선하기 위해 라이브러리를 개발하고, 더 나은 구조를 위해 아키텍처를 설계하는 등
+                        <span class="about-highlight">시스템의 품질 향상</span>에 관심이 많습니다.
+                    </p>
+                    <p>
+                        학습과 인지 심리학, 뇌 과학 서적을 즐기며, 올바른 기록법에 관심을 가지기 시작한지 세 달 정도 지난 요즈음은
+                        <span class="about-highlight">기록의 즐거움</span>에 푹 빠져있습니다.
+                    </p>
+                    <p>
+                        문제를 발견하면 직접 해결하는 개발자로, 멀티플랫폼 지원 문제를 JS Bridge로 해결하고,
+                        보일러플레이트 코드 문제를 KSP로 해결한 경험이 있습니다.
+                    </p>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" id="careerLength">계산중...</span>
+                        <span class="stat-label">총 경력</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">5개</span>
+                        <span class="stat-label">신규 프로젝트 경험</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">4개</span>
+                        <span class="stat-label">라이브러리 개발</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">94%</span>
+                        <span class="stat-label">보일러 플레이트 감소율</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2개</span>
+                        <span class="stat-label">도메인 경험</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 주요 프로젝트 임팩트 섹션 -->
+            <div class="impact-section">
+                <h3 class="impact-section-title">🚀 주요 프로젝트 임팩트</h3>
+                <div class="impact-grid">
+                    <div class="impact-card">
+                        <div class="impact-icon">⚡</div>
+                        <h4 class="impact-title">리액티브 아키텍처 전환</h4>
+                        <p class="impact-description">블로킹 I/O에서 Non-blocking I/O로 전환하여 <strong>처리량 향상</strong></p>
+                        <div class="impact-tech">Spring WebFlux • Coroutine</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">🎯</div>
+                        <h4 class="impact-title">레거시 시스템 모던화</h4>
+                        <p class="impact-description">헥사고날 아키텍처 도입으로 <strong>결합도 감소</strong>, 유지보수성 향상</p>
+                        <div class="impact-tech">DDD • Clean Architecture</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">🔧</div>
+                        <h4 class="impact-title">개발 생산성 도구 구축</h4>
+                        <p class="impact-description">KSP 기반 코드 생성으로 <strong>보일러 플레이트 94% 단축</strong>, 개발자 만족도 향상</p>
+                        <div class="impact-tech">KSP • Metaprogramming</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">🌐</div>
+                        <h4 class="impact-title">크로스플랫폼 솔루션</h4>
+                        <p class="impact-description">JS Bridge 개발로 <strong>개발 비용 절약</strong>, 멀티플랫폼 지원 실현</p>
+                        <div class="impact-tech">Kotlin Multiplatform</div>
+                    </div>
+
+                    <div class="impact-card">
+                        <div class="impact-icon">📊</div>
+                        <h4 class="impact-title">실시간 데이터 처리</h4>
+                        <p class="impact-description">R2DBC와 리액티브 스트림으로 <strong>응답 시간 개선</strong></p>
+                        <div class="impact-tech">R2DBC • jOOQ Reactive</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">💼 Experience</div>
+                <h2 class="section-title">경력 사항</h2>
+                <p class="section-subtitle">
+                    결제 솔루션부터 헬스케어까지, 빠른 학습력과 적응력으로 성장중인 여정입니다.
+                </p>
+            </div>
+
+            <div class="experience-timeline">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025.04 - 현재</div>
+                        <div class="timeline-dot"></div>
+                        <h3 class="timeline-title">Backend Developer</h3>
+                        <div class="timeline-company">비욘드메디슨</div>
+                        <p class="timeline-desc">
+                            디지털 치료제 발행 및 추적을 위한 의료진용 대시보드 백엔드를 1인 개발 중입니다.
+                            Spring WebFlux + Coroutine 기반 리액티브 시스템을 구축하고 있습니다.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Spring WebFlux</span>
+                            <span class="tech-tag">Coroutine</span>
+                            <span class="tech-tag">jOOQ Reactive</span>
+                            <span class="tech-tag">R2DBC</span>
+                            <span class="tech-tag">gRPC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">2023.08 - 2025.04</div>
+                        <div class="timeline-dot"></div>
+                        <h3 class="timeline-title">Backend Developer</h3>
+                        <div class="timeline-company">아이엠티소프트</div>
+                        <p class="timeline-desc">
+                            멀티플랫폼 POS 프로젝트 아키텍처 설계 및 비즈니스 로직 개발을 리딩했습니다.
+                            헥사고날 아키텍처 도입으로 레거시 시스템을 개선하고, 4개의 사내 공용 라이브러리를 개발했습니다.
+                        </p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Spring Boot</span>
+                            <span class="tech-tag">KTORM</span>
+                            <span class="tech-tag">KMP</span>
+                            <span class="tech-tag">Hexagonal Architecture</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">🛠️ Skills</div>
+                <h2 class="section-title">기술 스택</h2>
+                <p class="section-subtitle">
+                    메타프로그래밍부터 리액티브 프로그래밍까지, 다양한 백엔드 기술을 다룹니다.
+                </p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <span>⚡</span>
+                        Backend Core
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-tag expert">Kotlin</span>
+                        <span class="skill-tag expert">Spring Boot</span>
+                        <span class="skill-tag advanced">WebFlux</span>
+                        <span class="skill-tag advanced">Coroutine</span>
+                        <span class="skill-tag">Ktor</span>
+                        <span class="skill-tag">Armeria</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <span>🗄️</span>
+                        Database
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-tag advanced">jOOQ</span>
+                        <span class="skill-tag advanced">R2DBC</span>
+                        <span class="skill-tag">KTORM</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">MS SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <span>🚀</span>
+                        Advanced Tech
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-tag expert">KSP</span>
+                        <span class="skill-tag expert">DSL</span>
+                        <span class="skill-tag advanced">gRPC</span>
+                        <span class="skill-tag advanced">gRPC-Web</span>
+                        <span class="skill-tag">Reflection</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3 class="skill-category-title">
+                        <span>🏗️</span>
+                        Architecture
+                    </h3>
+                    <div class="skill-list">
+                        <span class="skill-tag expert">Hexagonal</span>
+                        <span class="skill-tag advanced">DDD</span>
+                        <span class="skill-tag">Clean Architecture</span>
+                        <span class="skill-tag">Reactive</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">🚀 Projects</div>
+                <h2 class="section-title">주요 프로젝트</h2>
+                <p class="section-subtitle">
+                    아키텍처 설계부터 프로덕션 운영까지, 실제 비즈니스 임팩트를 만든 프로젝트들입니다.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">개발 중</div>
+                        <h3 class="project-title">디지털 치료제 관리 서버</h3>
+                        <div class="project-period">2025.04 - 현재</div>
+                        <p class="project-description">
+                            디지털 치료제 발행 및 추적을 위한 의료진용 대시보드 백엔드를 1인 개발 중입니다.
+                            Spring WebFlux와 Coroutine을 활용한 완전 리액티브 시스템을 구축하고 있습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">헬스케어로 도메인 전향</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Spring WebFlux</span>
+                            <span class="tech-tag">Coroutine</span>
+                            <span class="tech-tag">jOOQ Reactive</span>
+                            <span class="tech-tag">gRPC-Web</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">완료</div>
+                        <h3 class="project-title">멀티플랫폼 POS 아키텍처 설계</h3>
+                        <div class="project-period">2024.09 - 2025.04</div>
+                        <p class="project-description">
+                            헥사고날 아키텍처를 적용해 기존 레거시 아키텍처를 개선하고 전반적인 개발을 리딩했습니다.
+                            Port & Adapter 패턴과 DDD 원칙 적용으로 비즈니스 로직 응집도를 향상시켰습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">아키텍처 리딩 경험</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Hexagonal Architecture</span>
+                            <span class="tech-tag">DDD</span>
+                            <span class="tech-tag">Kotlin Multiplatform</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">운영 중</div>
+                        <h3 class="project-title">지미존스 키오스크 시스템</h3>
+                        <div class="project-period">2024.03 - 2024.06</div>
+                        <p class="project-description">
+                            Windows 기반 키오스크 주문 처리 백엔드를 개발했습니다.
+                            결제 처리, 주방 모니터 연동, 프린터 연동 등 전체 주문 플로우를 구현했습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">실제 매장 운영</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Spring</span>
+                            <span class="tech-tag">Payment Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">개발 및 운영</div>
+                        <h3 class="project-title">아임오더 테이블오더 관리 시스템</h3>
+                        <div class="project-period">2024.01 - 2024.03</div>
+                        <p class="project-description">
+                            테이블 오더 기기 중앙 관리를 위한 Windows Desktop App을 개발했습니다.
+                            KMP와 Compose를 활용한 UI 개발 및 이벤트 시스템을 구축했습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">KMP 첫 도입</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin Multiplatform</span>
+                            <span class="tech-tag">Compose</span>
+                            <span class="tech-tag">Event System</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">개발 및 운영</div>
+                        <h3 class="project-title">급식 입장관리 DIT</h3>
+                        <div class="project-period">2023.12 - 2024.01</div>
+                        <p class="project-description">
+                            LG, 아워홈 등 대기업에 납품된 급식 업체 및 테마파크 입장관리 시스템을 개발했습니다.
+                            Angular 화면 개발과 Nice Van사 결제 연동을 담당했습니다.
+                            대기업 및 중견기업 사내 시스템과의 추가 연동 개발을 담당했습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">대기업 납품 실적</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin</span>
+                            <span class="tech-tag">Angular</span>
+                            <span class="tech-tag">Payment Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">운영</div>
+                        <h3 class="project-title">키오스크 시스템 운영</h3>
+                        <div class="project-period">2023.08 - 2025.04</div>
+                        <p class="project-description">
+                            서브웨이, 파파이스, 윙스탑 등 유명 프랜차이즈의 키오스크 시스템을 운영 및 유지보수 하였습니다.
+                            추가적인 요구사항에 따라 기능 개발을 진행하였습니다.
+                            실제 매장에서 사용되는 시스템의 안정성을 유지했던 경험이 있습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">프랜차이즈 운영</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Production Operation</span>
+                            <span class="tech-tag">System Maintenance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libraries Section -->
+    <section id="libraries" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">📚 Libraries</div>
+                <h2 class="section-title">개발 라이브러리</h2>
+                <p class="section-subtitle">
+                    실제 문제를 해결하고 팀 생산성을 향상시킨 라이브러리들입니다.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">KSP</div>
+                        <h3 class="project-title">persistence-code-generator</h3>
+                        <div class="project-period">2024.08 - 2024.09</div>
+                        <p class="project-description">
+                            KSP를 활용한 영속성 계층 코드 자동 생성 라이브러리.
+                            도메인 엔티티 하나당 300줄 → 20줄로 단축하여 개발자가 비즈니스 로직에 집중할 수 있게 했습니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">94% 보일러플레이트 감소</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">KSP</span>
+                            <span class="tech-tag">KTORM</span>
+                            <span class="tech-tag">Code Generation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">DSL</div>
+                        <h3 class="project-title">DDL-DSL</h3>
+                        <div class="project-period">2024.07 - 2024.08</div>
+                        <p class="project-description">
+                            멀티 데이터베이스 지원을 위한 Kotlin DSL 라이브러리.
+                            하나의 코드로 SQLite, MS SQL 등 다양한 DB의 DDL 생성이 가능합니다.
+                            또한 작성한 DDL의 히스토리 관리를 통해 DB 마이그레이션을 지원합니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">타 팀 프로젝트 도입</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Kotlin DSL</span>
+                            <span class="tech-tag">SQLite</span>
+                            <span class="tech-tag">MS SQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-badge">Bridge</div>
+                        <h3 class="project-title">BridgeApi</h3>
+                        <div class="project-period">2024.06 - 2024.07</div>
+                        <p class="project-description">
+                            RN이나 Flutter 없이 React로 안드로이드+Windows 지원을 위한 솔루션.
+                            axios와 동일한 인터페이스로 네이티브 코드를 REST API 스타일로 호출 가능합니다.
+                        </p>
+                    </div>
+                    <div class="project-footer">
+                        <div class="project-impact">크로스플랫폼 문제 해결</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">TypeScript</span>
+                            <span class="tech-tag">Android WebView</span>
+                            <span class="tech-tag">Promise</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-content">
+                <div class="section-badge">📞 Contact</div>
+                <h2 class="section-title">함께 일해요</h2>
+                <p class="section-subtitle">
+                    새로운 도전과 성장 기회를 찾고 있습니다. 언제든 연락해주세요!
+                </p>
+
+                <div class="contact-links">
+                    <a href="mailto:hss275989@gmail.com" class="contact-link">
+                        <span>📧</span>
+                        <span>hss275989@gmail.com</span>
+                    </a>
+                    <a href="https://github.com/shiniseong" class="contact-link" target="_blank">
+                        <span>🔗</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://shin-e-dog.tistory.com" class="contact-link" target="_blank">
+                        <span>📝</span>
+                        <span>기술블로그</span>
+                    </a>
+                    <a href="https://open.kakao.com/o/shucDW8g" class="contact-link" target="_blank">
+                        <span>💬</span>
+                        <span>카카오톡</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Navigation functionality
+    const navbar = document.getElementById('navbar');
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // 경력 계산 함수
+    function calculateCareerLength() {
+        const startDate = new Date(2023, 7, 1); // 2023년 8월 1일 (월은 0부터 시작)
+        const currentDate = new Date();
+
+        let years = currentDate.getFullYear() - startDate.getFullYear();
+        let months = currentDate.getMonth() - startDate.getMonth();
+
+        // 월이 음수이면 연도에서 1을 빼고 월에 12를 더함
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        // 결과 포맷팅
+        let result = '';
+        if (years > 0) {
+            result += `${years}년`;
+            if (months > 0) {
+                result += ` ${months}개월`;
+            }
+        } else {
+            result = `${months}개월`;
+        }
+
+        return result;
+    }
+
+    // 페이지 로드 시 경력 계산
+    document.addEventListener('DOMContentLoaded', () => {
+        const careerElement = document.getElementById('careerLength');
+        if (careerElement) {
+            careerElement.textContent = calculateCareerLength();
+        }
+    });
+
+    // Scroll behavior for navbar
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Add scrolled class when scrolled down
+        if (scrollTop > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        lastScrollTop = scrollTop;
+    });
+
+    // Mobile menu toggle
+    mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const isOpen = mobileMenu.classList.contains('active');
+        mobileMenuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Close mobile menu when clicking on links
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            mobileMenuToggle.textContent = '☰';
+        });
+    });
+
+    // Active section highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '-120px 0px -30% 0px'
+    };
+
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const sectionId = entry.target.getAttribute('id');
+
+                // Remove active class from all nav links
+                navLinks.forEach(link => link.classList.remove('active'));
+                mobileNavLinks.forEach(link => link.classList.remove('active'));
+
+                // Add active class to current section nav link
+                const currentNavLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+                const currentMobileNavLink = document.querySelector(`.mobile-nav-link[data-section="${sectionId}"]`);
+
+                if (currentNavLink) currentNavLink.classList.add('active');
+                if (currentMobileNavLink) currentMobileNavLink.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    // Contact 섹션 특별 처리를 위한 추가 observer
+    const contactObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const scrollPosition = window.scrollY + window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+
+            // 페이지 하단 근처에 도달했을 때 Contact 활성화
+            if (scrollPosition >= documentHeight - 200) {
+                navLinks.forEach(link => link.classList.remove('active'));
+                mobileNavLinks.forEach(link => link.classList.remove('active'));
+
+                const contactNavLink = document.querySelector('.nav-link[data-section="contact"]');
+                const contactMobileNavLink = document.querySelector('.mobile-nav-link[data-section="contact"]');
+
+                if (contactNavLink) contactNavLink.classList.add('active');
+                if (contactMobileNavLink) contactMobileNavLink.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // 스크롤 이벤트로 Contact 섹션 활성화 추가 체크
+    window.addEventListener('scroll', () => {
+        const scrollPosition = window.scrollY + window.innerHeight;
+        const documentHeight = document.documentElement.scrollHeight;
+
+        if (scrollPosition >= documentHeight - 100) {
+            navLinks.forEach(link => link.classList.remove('active'));
+            mobileNavLinks.forEach(link => link.classList.remove('active'));
+
+            const contactNavLink = document.querySelector('.nav-link[data-section="contact"]');
+            const contactMobileNavLink = document.querySelector('.mobile-nav-link[data-section="contact"]');
+
+            if (contactNavLink) contactNavLink.classList.add('active');
+            if (contactMobileNavLink) contactMobileNavLink.classList.add('active');
+        }
+    });
+
+    sections.forEach(section => {
+        navObserver.observe(section);
+    });
+
+    // Contact 섹션에 추가 observer 등록
+    const contactSection = document.querySelector('#contact');
+    if (contactSection) {
+        contactObserver.observe(contactSection);
+    }
+
+    // Intersection Observer for scroll animations
+    const animationObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Observe all sections for animations
+    document.querySelectorAll('.section').forEach(section => {
+        animationObserver.observe(section);
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const target = document.querySelector(targetId);
+            if (target) {
+                const navbarHeight = navbar.offsetHeight;
+
+                // Hero 섹션으로 이동하는 경우
+                if (targetId === '#hero') {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                    return;
+                }
+
+                // Contact 섹션은 페이지 끝까지 스크롤
+                if (targetId === '#contact') {
+                    window.scrollTo({
+                        top: document.documentElement.scrollHeight - window.innerHeight,
+                        behavior: 'smooth'
+                    });
+                    return;
+                }
+
+                // 다른 섹션들은 getBoundingClientRect()로 정확한 위치 계산
+                const rect = target.getBoundingClientRect();
+                const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const targetTop = rect.top + currentScrollTop - navbarHeight - 30; // 30px 추가 여백
+
+                window.scrollTo({
+                    top: Math.max(0, targetTop),
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+        const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        document.getElementById('scrollProgress').style.width = scrolled + '%';
+    });
+
+    // Parallax effect for hero background
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        const hero = document.querySelector('.hero');
+        if (hero && scrolled < window.innerHeight) {
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
+
+    // Card hover effects
+    document.querySelectorAll('.project-card, .skill-category, .timeline-content, .impact-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-10px)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+
+    // Typing effect for hero title
+    function typeWriter(element, text, speed = 100) {
+        element.textContent = '';
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                element.textContent += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+
+    // Initialize typing effect
+    window.addEventListener('load', () => {
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            const originalText = heroTitle.textContent;
+            typeWriter(heroTitle, originalText, 150);
+        }
+    });
+
+    // Hide scroll indicator on scroll
+    window.addEventListener('scroll', () => {
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        if (window.scrollY > 100) {
+            scrollIndicator.style.opacity = '0';
+        } else {
+            scrollIndicator.style.opacity = '0.7';
+        }
+    });
+
+    // Stagger animation for skill tags
+    document.querySelectorAll('.skill-list').forEach(skillList => {
+        const tags = skillList.querySelectorAll('.skill-tag');
+        tags.forEach((tag, index) => {
+            tag.style.animationDelay = `${index * 0.1}s`;
+        });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!navbar.contains(e.target) && mobileMenu.classList.contains('active')) {
+            mobileMenu.classList.remove('active');
+            mobileMenuToggle.textContent = '☰';
+        }
+    });
+</script>
+</body>
+</html>

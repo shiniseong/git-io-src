@@ -1,0 +1,102 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 2rem;
+}
+
+.home-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.home-header h1 {
+  font-family: 'Black Han Sans', sans-serif;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  color: #FFD700;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.home-content {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+}
+
+.card {
+  background: #333333;
+  border-radius: 15px;
+  padding: 2rem;
+  width: 300px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #444;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  border-color: #FFD700;
+  background: #3a3a3a;
+}
+
+.card-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+}
+
+.card h2 {
+  font-family: 'Black Han Sans', sans-serif;
+  margin-bottom: 1rem;
+  color: #ffffff;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #eeeeee;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.go-btn {
+  background-color: #FFD700;
+  color: #000;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.card:hover .go-btn {
+  background-color: #ffea00;
+}
+
+.home-footer {
+  margin-top: 4rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+@media (max-width: 600px) {
+  .home-header h1 {
+    font-size: 2rem;
+  }
+  .card {
+    width: 100%;
+  }
+}
